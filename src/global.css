@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ─── Design Tokens ───────────────────────────────────────────────────── */
+:root {
+  --color-bg-page:           #F5F6F8;
+  --color-bg-card:           #FFFFFF;
+  --color-bg-card-hover:     #FAFBFF;
+  --color-bg-muted:          #EEF0F4;
+  --color-text-primary:      #0E1117;
+  --color-text-secondary:    #3D4452;
+  --color-text-muted:        #8A909E;
+  --color-text-inverse:      #FFFFFF;
+  --color-accent-green:      #3DDB7F;
+  --color-accent-green-light:#A8F5C8;
+  --color-accent-green-dim:  rgba(61,219,127,0.12);
+  --color-accent-amber:      #F59E0B;
+  --color-accent-red:        #EF4444;
+  --color-border-default:    #E4E7EE;
+  --color-border-accent:     rgba(61,219,127,0.5);
+  --color-pill-bg:           rgba(61,219,127,0.12);
+  --color-pill-text:         #14803C;
+  /* Cluster identity colors */
+  --cluster-blue:            #52C4F5;
+  --cluster-amber:           #F5A623;
+  --cluster-purple:          #C87EFF;
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   22px;
+  --radius-full: 9999px;
+  /* Theme transition speed */
+  --theme-speed: 0.4s;
+}
+
+[data-theme="dark"] {
+  --color-bg-page:           #0B0D11;
+  --color-bg-card:           #13161E;
+  --color-bg-card-hover:     #181C26;
+  --color-bg-muted:          #1C2030;
+  --color-text-primary:      #EFF1F5;
+  --color-text-secondary:    #A8AEBF;
+  --color-text-muted:        #555D72;
+  --color-text-inverse:      #0E1117;
+  --color-accent-green:      #3DDB7F;
+  --color-accent-green-light:#A8F5C8;
+  --color-accent-green-dim:  rgba(61,219,127,0.10);
+  --color-border-default:    #1E2434;
+  --color-border-accent:     rgba(61,219,127,0.35);
+  --color-pill-bg:           rgba(61,219,127,0.14);
+  --color-pill-text:         #3DDB7F;
+  --cluster-blue:            #52C4F5;
+  --cluster-amber:           #F5A623;
+  --cluster-purple:          #C87EFF;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  min-block-size: 100vh;
+  /* Smooth background/color transition on theme switch */
+  transition:
+    background-color var(--theme-speed) ease,
+    color            var(--theme-speed) ease;
+}
+
+/* All elements smoothly transition on theme change */
+*, *::before, *::after {
+  transition:
+    background-color var(--theme-speed) ease,
+    border-color     var(--theme-speed) ease,
+    color            var(--theme-speed) ease,
+    box-shadow       var(--theme-speed) ease;
+}
+
+/* ─── Type ───────────────────────────────────────────────────────────── */
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.text-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw + 0.5rem, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.text-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.text-mono { font-family: var(--font-mono); }
+
+/* ─── Stat card hover shimmer ────────────────────────────────────────── */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255,255,255,0.12) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: none;
+}
+.stat-card:hover::after {
+  transform: translateX(100%);
+  transition: transform 0.55s ease;
+}
+
+/* ─── Table row ripple ───────────────────────────────────────────────── */
+.table-row-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.table-row-ripple::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--ripple-x, 50%) 50%,
+    color-mix(in srgb, var(--color-accent-green) 18%, transparent) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0s;
+}
+.table-row-ripple:active::before {
+  opacity: 1;
+  transition: opacity 0.05s ease;
+}
+
+/* ─── Logo pulse ring ────────────────────────────────────────────────── */
+.logo-mark {
+  position: relative;
+}
+.logo-mark::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 11px;
+  border: 1.5px solid var(--color-accent-green);
+  opacity: 0;
+  transform: scale(1);
+}
+.logo-mark:hover::after {
+  animation: logoPing 0.5s ease-out forwards;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { inline-size: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-default);
+  border-radius: var(--radius-full);
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent-green); }
+
+/* ─── Selection color ────────────────────────────────────────────────── */
+::selection {
+  background: color-mix(in srgb, var(--color-accent-green) 30%, transparent);
+  color: var(--color-text-primary);
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────── */
+@keyframes livePulse {
+  0%,100% { opacity: 1;   transform: scale(1);   }
+  50%     { opacity: 0.3; transform: scale(0.6); }
+}
+
+@keyframes logoPing {
+  0%   { opacity: 0.8; transform: scale(1);    }
+  100% { opacity: 0;   transform: scale(1.55); }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes gradientShift {
+  0%,100% { background-position: 0%   50%; }
+  50%     { background-position: 100% 50%; }
+}
+
+/* ─── Nav link underline ─────────────────────────────────────────────── */
+.nav-link {
+  display: none;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: var(--color-accent-green);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:       0.01ms !important;
+    animation-iteration-count:1      !important;
+    transition-duration:      0.01ms !important;
+    scroll-behavior:          auto   !important;
+  }
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .nav-link { display: block !important; position: relative; }
+}
+
+/* ─── Container queries ──────────────────────────────────────────────── */
+@container dashboard (max-width: 600px) {
+  .dashboard-toolbar { flex-direction: column; align-items: flex-start; }
+}
+
+/* ─── Focus visible ring ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent-green);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Table row focus ────────────────────────────────────────────────── */
+tr:focus-visible {
+  outline: 2px solid var(--color-accent-green);
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+}
+
+/* ─── Bar focus ──────────────────────────────────────────────────────── */
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-accent-green);
+  outline-offset: 3px;
+  border-radius: var(--radius-lg);
+}
+
+/* ─── CSS Nesting (native) ───────────────────────────────────────────── */
+.stat-card {
+  & .stat-value {
+    transition: color var(--theme-speed) ease;
+  }
+  &:hover .stat-value {
+    color: var(--color-accent-green);
+  }
+}
+
+/* ─── :has() selector — card glows when a selected bar is inside ─────── */
+.cost-dashboard-card:has([aria-pressed="true"]) {
+  box-shadow: 0 4px 48px color-mix(in srgb, var(--color-accent-green) 12%, transparent);
+}
+
+/* ─── Container queries — dashboard reflows at small sizes ──────────── */
+@container dashboard (max-width: 520px) {
+  .dashboard-bar-chart {
+    gap: 8px;
+    padding-inline: 4px;
+  }
+  .dashboard-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@container dashboard (max-width: 400px) {
+  .dashboard-bar-chart {
+    gap: 4px;
+  }
+}
+
+/* ─── Logical properties for RTL support ────────────────────────────── */
+.cost-table-cell {
+  padding-inline: 12px;
+  padding-block: 13px;
+}
+
+/* ─── has() for table row: highlight row if efficiency badge is red ──── */
+tr:has([data-status="critical"]) {
+  background: color-mix(in srgb, var(--color-accent-red) 5%, transparent);
+}
